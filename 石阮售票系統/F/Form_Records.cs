@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -179,6 +179,82 @@ namespace 石阮售票系統.F
         private void Form_Records_Load(object sender, EventArgs e)
         {
             LoadOrderList();
+            LoadTicketList();
+        }
+
+        private void LoadTicketList()
+        {
+            panelTickets.Controls.Clear();
+
+            FlowLayoutPanel flpTickets = new FlowLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                AutoScroll = true,
+                Padding = new Padding(15),
+                BackColor = SystemColors.GradientInactiveCaption
+            };
+            panelTickets.Controls.Add(flpTickets);
+
+            List<Ticket> myTickets = dal.GetMemberTickets(LoginSession.userID);
+
+            foreach (var ticket in myTickets)
+            {
+                Panel card = GenerateTicketCard(ticket);
+                flpTickets.Controls.Add(card);
+            }
+        }
+
+        private Panel GenerateTicketCard(Ticket ticket)
+        {
+            Panel pnlCard = new Panel
+            {
+                Width = 380,
+                Height = 180,
+                BorderStyle = BorderStyle.FixedSingle,
+                BackColor = Color.White,
+                Margin = new Padding(10)
+            };
+
+            Label lblTitle = new Label { Text = ticket.EventTitle, Location = new Point(15, 15), Width = 350, Height = 40, Font = new Font("微軟正黑體", 12, FontStyle.Bold) };
+            Label lblTime = new Label { Text = $"📅 {ticket.SessionTime:yyyy/MM/dd HH:mm}", Location = new Point(15, 60), AutoSize = true, ForeColor = Color.Gray };
+            Label lblSeat = new Label { Text = $"📍 {ticket.FullSeatInfo}", Location = new Point(15, 85), AutoSize = true, Font = new Font("微軟正黑體", 10) };
+            Label lblPrice = new Label { Text = $"票價: {ticket.PurchasedPrice:C0}", Location = new Point(15, 110), AutoSize = true, Font = new Font("微軟正黑體", 10, FontStyle.Bold), ForeColor = Color.DarkCyan };
+            
+            Panel pnlQr = new Panel
+            {
+                Location = new Point(270, 60),
+                Size = new Size(90, 90),
+                BorderStyle = BorderStyle.FixedSingle,
+                BackColor = Color.LightGray
+            };
+            
+            Label lblQrText = new Label
+            {
+                Text = "QR CODE",
+                Font = new Font("Arial", 8, FontStyle.Bold),
+                Location = new Point(15, 30),
+                AutoSize = true,
+                ForeColor = Color.DarkGray
+            };
+            pnlQr.Controls.Add(lblQrText);
+
+            Label lblToken = new Label 
+            { 
+                Text = $"Token: {ticket.QrToken.ToString().Substring(0, 8)}...", 
+                Location = new Point(15, 140), 
+                Width = 240,
+                Font = new Font("Consolas", 8), 
+                ForeColor = Color.DarkGray 
+            };
+
+            pnlCard.Controls.Add(lblTitle);
+            pnlCard.Controls.Add(lblTime);
+            pnlCard.Controls.Add(lblSeat);
+            pnlCard.Controls.Add(lblPrice);
+            pnlCard.Controls.Add(pnlQr);
+            pnlCard.Controls.Add(lblToken);
+
+            return pnlCard;
         }
 
         private void btn_switch_Click(object sender, EventArgs e)

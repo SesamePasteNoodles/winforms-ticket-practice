@@ -372,6 +372,35 @@ namespace 石阮售票系統.SQL
                 return result;
             }
         }
+
+        public List<Ticket> GetMemberTickets(int userId)
+        {
+            DBStringBuilder();
+            using (var conn = new SqlConnection(connectionString))
+            {
+                string sql = @"
+    SELECT 
+        t.id AS Id,
+        t.orders_id AS OrdersId,
+        t.sessions_id AS SessionsId,
+        t.seats_id AS SeatsId,
+        t.qr_token AS QrToken,
+        t.is_used AS IsUsed,
+        t.used_at AS UsedAt,
+        t.purchased_price AS PurchasedPrice,
+        t.seat_category_snapshot AS SeatCategorySnapshot,
+        e.title AS EventTitle,
+        s.datetime AS SessionTime
+    FROM Tickets t
+    INNER JOIN Orders o ON t.orders_id = o.id
+    INNER JOIN Sessions s ON t.sessions_id = s.id
+    INNER JOIN Events e ON s.events_id = e.id
+    WHERE o.users_id = @UserId AND o.status = 1
+    ORDER BY s.datetime ASC";
+
+                return conn.Query<Ticket>(sql, new { UserId = userId }).ToList();
+            }
+        }
     }
 }
 
