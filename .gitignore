@@ -14,3 +14,6 @@
 ## NuGet Packages
 packages/
 *.nuget
+
+ScreenshotHelper.cs
+Screenshots/
