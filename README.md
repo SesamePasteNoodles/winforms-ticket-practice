@@ -2,18 +2,6 @@
 
 這是一個基於 C# Windows Forms 開發的售票系統練習專案，旨在學習與實作 C# 桌面應用程式與資料庫的整合開發。
 
-## 🛠️ 技術棧 (Technology Stack)
-- **開發語言**：C# (.NET)
-- **介面技術**：Windows Forms (WinForms)
-- **資料庫**：Microsoft SQL Server
-- **資料存取**：Dapper (輕量級 ORM) + ADO.NET
-- **架構模式**：DAL (資料存取層) / BLL (商業邏輯層) 分層設計
-
-## 🗄️ 資料庫設定
-本專案包含以下資料庫腳本：
-1. **`db_ticketSystem.sql`**：建立資料庫、資料表（包含 `Users`, `Artists`, `Fields`, `Events`, `Sessions`, `Seats`, `Session_Seats`, `Orders`, `Tickets` 等），以及設定關聯外鍵與索引。
-2. **`DEMO.sql`**：預載測試資料，包含模擬會員、藝人、場館、多場活動場次、座位排數及模擬訂單。
-
 ## ✨ 核心功能
 ### 1. 會員與權限管理
 - **註冊與登入**：驗證重複的手機、Email 及帳號。
@@ -35,6 +23,19 @@
 ### 5. 訂購紀錄與電子票券
 - **訂購紀錄**：顯示歷史訂單的編號、時間、金額及狀態（待付款、已付款、已取消）。
 - **我的票券**：顯示已付款的有效票券，每張票券均自動生成唯一的 UUID 識別碼（`qr_token`），作為電子票券驗證憑證。
+
+## 🛠️ 技術棧 (Technology Stack)
+- **開發語言**：C# (.NET)
+- **介面技術**：Windows Forms (WinForms)
+- **資料庫**：Microsoft SQL Server
+- **資料存取**：Dapper (輕量級 ORM) + ADO.NET
+- **架構模式**：DAL (資料存取層) / BLL (商業邏輯層) 分層設計
+
+## 🗄️ 資料庫設定
+本專案包含以下資料庫腳本：
+1. **`db_ticketSystem.sql`**：建立資料庫、資料表（包含 `Users`, `Artists`, `Fields`, `Events`, `Sessions`, `Seats`, `Session_Seats`, `Orders`, `Tickets` 等），以及設定關聯外鍵與索引。
+2. **`DEMO.sql`**：預載測試資料，包含模擬會員、藝人、場館、多場活動場次、座位排數及模擬訂單。
+
 
 ## 📂 專案結構
 ```
